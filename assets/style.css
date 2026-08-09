@@ -1,0 +1,474 @@
+/* ==========================================================
+   MBTI 책장 — 도서관 열람카드(대출카드) 컨셉 디자인 시스템
+   ========================================================== */
+
+:root {
+  /* Color */
+  --ink-navy: #16233b;      /* 배경 - 서가의 밤 */
+  --ink-navy-deep: #0e1829; /* 더 짙은 배경 (헤더/푸터) */
+  --card-paper: #f1ecdc;    /* 열람카드 종이색 */
+  --card-paper-line: #d9cfb0;/* 카드 괘선 */
+  --mustard: #d9a441;       /* 강조색 - 오래된 도서 라벨 */
+  --teal: #4e8c82;          /* 보조색 - 서가 태그 */
+  --stamp-red: #a63b30;     /* 대출 스탬프 잉크 */
+  --text-on-navy: #ece7d8;
+  --text-muted-navy: #9fabc2;
+  --text-on-paper: #241c10;
+  --text-muted-paper: #6b6250;
+
+  /* Type */
+  --font-display: "Noto Serif KR", serif;
+  --font-body: "Pretendard", "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-card: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink-navy);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  color: var(--text-on-navy);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------------- Header ---------------- */
+
+.site-header {
+  background: var(--ink-navy-deep);
+  border-bottom: 1px solid rgba(217,164,65,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-on-navy);
+  letter-spacing: -0.01em;
+}
+
+.brand .brand-mark {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-navy-deep);
+  background: var(--mustard);
+  padding: 3px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 22px;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text-muted-navy);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 3px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--mustard);
+  border-color: var(--mustard);
+}
+
+/* ---------------- Hero ---------------- */
+
+.hero {
+  padding: 72px 0 56px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.25;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--mustard);
+}
+
+.hero p {
+  color: var(--text-muted-navy);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ---------------- Catalog grid (index page) ---------------- */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 8px 0 80px;
+}
+
+@media (max-width: 860px) {
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .catalog-grid { grid-template-columns: 1fr; }
+}
+
+.catalog-tab {
+  display: block;
+  text-decoration: none;
+  background: var(--card-paper);
+  color: var(--text-on-paper);
+  border-radius: var(--radius-card);
+  padding: 18px 16px 16px;
+  border-top: 4px solid var(--teal);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.18);
+  transform: translateY(0);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.catalog-tab:hover,
+.catalog-tab:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 rgba(0,0,0,0.22);
+  border-top-color: var(--mustard);
+  outline: none;
+}
+
+.catalog-tab .code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+}
+
+.catalog-tab .name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  margin-top: 4px;
+  color: var(--text-muted-paper);
+}
+
+/* ---------------- Type page ---------------- */
+
+.type-hero {
+  padding: 56px 0 32px;
+}
+
+.type-card {
+  background: var(--card-paper);
+  color: var(--text-on-paper);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+}
+
+.type-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 44px;
+  height: 0;
+  border-top: 1px dashed var(--card-paper-line);
+}
+
+.type-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.type-code {
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.type-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-muted-paper);
+  margin-top: 6px;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--stamp-red);
+  border: 2px solid var(--stamp-red);
+  border-radius: 50%;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-9deg);
+  opacity: 0.85;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.type-desc {
+  margin-top: 24px;
+  font-size: 1.02rem;
+  color: var(--text-on-paper);
+  max-width: 62ch;
+}
+
+/* ---------------- Book list (checkout card rows) ---------------- */
+
+.checkout-card {
+  margin-top: 32px;
+  background: var(--card-paper);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.checkout-card-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 2fr;
+  gap: 12px;
+  padding: 12px 28px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted-paper);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--card-paper-line);
+}
+
+.book-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 2fr;
+  gap: 12px;
+  padding: 20px 28px;
+  border-bottom: 1px dashed var(--card-paper-line);
+  color: var(--text-on-paper);
+}
+
+.book-row:last-child { border-bottom: none; }
+
+.book-row .num {
+  font-family: var(--font-mono);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.book-row .title-block .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin: 0 0 4px;
+}
+
+.book-row .title-block .author {
+  font-size: 0.85rem;
+  color: var(--text-muted-paper);
+}
+
+.book-row .reason {
+  font-size: 0.92rem;
+  color: var(--text-on-paper);
+  align-self: center;
+}
+
+@media (max-width: 640px) {
+  .checkout-card-header { display: none; }
+  .book-row {
+    grid-template-columns: 32px 1fr;
+    grid-template-areas:
+      "num title"
+      ". reason";
+    row-gap: 6px;
+  }
+  .book-row .num { grid-area: num; }
+  .book-row .title-block { grid-area: title; }
+  .book-row .reason { grid-area: reason; }
+}
+
+/* ---------------- Other-types nav strip ---------------- */
+
+.other-types {
+  margin: 56px 0 80px;
+}
+
+.other-types h2 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted-navy);
+  margin-bottom: 14px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: var(--text-on-navy);
+  border: 1px solid rgba(236,231,216,0.25);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover, .chip:focus-visible { border-color: var(--mustard); color: var(--mustard); outline:none; }
+
+/* ---------------- Simple content pages ---------------- */
+
+.content-page {
+  padding: 56px 0 100px;
+}
+
+.content-page h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.content-page .updated {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted-navy);
+  margin-bottom: 40px;
+}
+
+.content-page h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 36px 0 12px;
+  color: var(--mustard);
+}
+
+.content-page p, .content-page li {
+  color: var(--text-on-navy);
+  font-size: 0.98rem;
+}
+
+.content-page ul { padding-left: 1.2em; }
+
+.content-page a.inline { color: var(--mustard); text-decoration: underline; }
+
+/* ---------------- Footer ---------------- */
+
+.site-footer {
+  background: var(--ink-navy-deep);
+  border-top: 1px solid rgba(217,164,65,0.2);
+  padding: 32px 0;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--text-muted-navy);
+}
+
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--mustard); }
+
+.footer-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted-navy);
+}
+
+/* ---------------- Accessibility ---------------- */
+
+:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------------- Ad slot ---------------- */
+
+.ad-slot {
+  margin: 40px 0;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(236,231,216,0.15);
+  color: var(--text-muted-navy);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
