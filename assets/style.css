@@ -472,3 +472,11 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-mono);
   font-size: 0.7rem;
 }
+
+/* ---------------- 15권 리스트용 컴팩트 행 ---------------- */
+.book-row.compact {
+  padding: 14px 28px;
+}
+.book-row.compact .title-block .title {
+  font-size: 1rem;
+}
