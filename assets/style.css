@@ -480,3 +480,79 @@ img { max-width: 100%; display: block; }
 .book-row.compact .title-block .title {
   font-size: 1rem;
 }
+
+/* ---------------- GEO 구조 요소 ---------------- */
+main { display: block; }
+
+.breadcrumb {
+  padding-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted-navy);
+}
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--mustard); }
+.breadcrumb span { margin: 0 4px; }
+
+.type-hero { padding-top: 20px; }
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.35;
+  margin: 8px 0 0;
+  color: var(--text-on-paper);
+}
+
+.trait, .list-title-wrap { margin-top: 36px; }
+.trait h2, .list-title, .faq h2, .summary-table h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--mustard);
+  margin: 0 0 12px;
+}
+.trait p { margin: 0; max-width: 68ch; color: var(--text-on-navy); }
+
+.list-title { margin-top: 40px; }
+
+ol.checkout-card {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.faq { margin: 56px 0 0; }
+.faq-item {
+  border-top: 1px solid rgba(236,231,216,0.15);
+  padding: 16px 0;
+}
+.faq-item h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 0 0 6px;
+  color: var(--text-on-navy);
+}
+.faq-item p { margin: 0; color: var(--text-muted-navy); max-width: 70ch; font-size: 0.95rem; }
+
+.summary-table { margin: 40px 0 0; }
+.table-scroll { overflow-x: auto; }
+.summary-table table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
+.summary-table th, .summary-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(236,231,216,0.12);
+  vertical-align: top;
+}
+.summary-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted-navy);
+}
+.summary-table tbody th a {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--mustard);
+}
+.summary-table td { color: var(--text-on-navy); }
