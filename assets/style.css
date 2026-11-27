@@ -556,3 +556,34 @@ ol.checkout-card {
   color: var(--mustard);
 }
 .summary-table td { color: var(--text-on-navy); }
+
+
+/* ---------------- SEO 보강: 계열/관련 유형/페이저 ---------------- */
+.groups { margin: 40px 0 0; }
+.groups h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--mustard); margin: 0 0 8px; }
+.groups-note { margin: 0 0 18px; color: var(--text-muted-navy); font-size: 0.92rem; max-width: 70ch; }
+.group-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 640px) { .group-grid { grid-template-columns: 1fr; } }
+.group { background: rgba(236,231,216,0.05); border: 1px solid rgba(236,231,216,0.12); border-radius: 3px; padding: 16px 18px; }
+.group h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 6px; color: var(--text-on-navy); }
+.group p { margin: 0 0 10px; font-size: 0.88rem; color: var(--text-muted-navy); }
+.group ul { margin: 0; padding-left: 1.1em; font-size: 0.9rem; }
+.group li { margin: 3px 0; }
+.group a { text-decoration: none; border-bottom: 1px solid rgba(217,164,65,0.35); }
+.group a:hover, .group a:focus-visible { color: var(--mustard); }
+
+.related { margin: 48px 0 0; }
+.related h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--mustard); margin: 0 0 12px; }
+.related-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.related-list a {
+  display: block; text-decoration: none; padding: 12px 14px;
+  border: 1px solid rgba(236,231,216,0.15); border-radius: 3px;
+  transition: border-color 0.15s ease;
+}
+.related-list a:hover, .related-list a:focus-visible { border-color: var(--mustard); outline: none; }
+.related-list strong { display: block; font-family: var(--font-display); font-size: 0.98rem; }
+.related-list span { display: block; margin-top: 2px; font-size: 0.85rem; color: var(--text-muted-navy); }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 36px 0 0; font-family: var(--font-mono); font-size: 0.8rem; }
+.pager a { text-decoration: none; color: var(--text-muted-navy); border-bottom: 1px solid transparent; }
+.pager a:hover, .pager a:focus-visible { color: var(--mustard); border-color: var(--mustard); }
